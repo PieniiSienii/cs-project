@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head><title>Edit message</title></head>
+    <p>Logged in as: {{ user.username }}</p>
+    <p>Message by: {{ message.user.username }}</p>
     <body>
         <h1>Edit message</h1>
         <form method="post">
