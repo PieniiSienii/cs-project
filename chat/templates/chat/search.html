@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head><title>Search</title></head>
+    <body>
+        <h1>Search</h1>
+        <form method="get">
+            <input name="q" value="{{ q }}">
+            <button type="submit">Search</button>
+            <p><a href="/">Back to the homepage </a></p>
+        </form>
+        {% for row in results %}
+            <p>{{ row.0 }} {{ row.1 }}</p>
+        {% endfor %}
+    </body>
+</html>

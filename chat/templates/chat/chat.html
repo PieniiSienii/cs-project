@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chat</title>
+    </head>
+    <body>
+        <h1>Chat</h1>
+        <p><a href="{% url 'search' %}">Search</a></p>
+        {% if user.is_authenticated %}
+            <p>Logged in as: {{ user.username }}</p>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+            <form method="post">
+                {% csrf_token %}
+                <textarea name="content"></textarea>
+                <button type="submit">Send</button>
+            </form>
+            
+        {% else %}
+            <p><a href="{% url 'login' %}">Log in</a></p>
+            <p><a href="{% url 'register' %}">Register</a></p>
+        {% endif %}
+
+        {% for message in messages %}
+            <p><b>{{ message.user.username }}</b> ({{ message.timestamp }}):<br>
+                {{ message.content }}
+            </p>
+            {% if message.user == user %}
+                <a href="{% url 'edit_message' message.id %}">Edit</a>
+                <form method="post" action="{% url 'delete_message' message.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            {% endif %}  
+        {% empty %}
+            <p>No messages yet.</p>
+        {% endfor %}
+    </body>
+</html>

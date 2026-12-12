@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+    <head><title>Edit message</title></head>
+    <body>
+        <h1>Edit message</h1>
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="content">{{ message.content }}</textarea>
+            <button type="submit">Save</button>
+            <p><a href="/">Back to the homepage </a></p>
+        </form>
+    </body>
+</html>
