@@ -59,7 +59,7 @@ def search(request):
             cursor.execute(query)
             results = cursor.fetchall()
         #FIX
-        # query = f"SELECT content, timestamp FROM chat_message WHERE content LIKE %s"
+        # query = "SELECT content, timestamp FROM chat_message WHERE content LIKE %s"
         # with connection.cursor() as cursor:
         #     cursor.execute(query, ['%' + q + '%'])
         #     results = cursor.fetchall()
